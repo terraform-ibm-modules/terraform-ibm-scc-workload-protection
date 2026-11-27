@@ -149,12 +149,6 @@ variable "app_config_crn" {
   }
 }
 
-variable "ibmcloud_resource_controller_api_endpoint" {
-  description = "The IBM Cloud [resource controller endpoint](https://cloud.ibm.com/apidocs/resource-controller/resource-controller#endpoint-url) used by the `restapi` provider. CSPM is now enabled through the IBM provider, which picks the endpoint from `provider_visibility`. This value is only used to remove the old `restapi_object.cspm` from the state of existing deployments during upgrade, and will be removed in a later release."
-  type        = string
-  default     = "https://private.us-south.resource-controller.cloud.ibm.com"
-}
-
 variable "scc_workload_protection_trusted_profile_name" {
   description = "The name to give the trusted profile that is created by this module if `cspm_enabled` is `true. Must begin with a letter. If a prefix input variable is specified, the prefix is added to the name in the `<prefix>-<profile_name>` format."
   type        = string
