@@ -3,6 +3,7 @@ module github.com/terraform-ibm-modules/terraform-ibm-scc-workload-protection
 go 1.27.3
 
 require (
+	github.com/IBM/go-sdk-core/v5 v5.25.3
 	github.com/gruntwork-io/terratest v1.0.1
 	github.com/stretchr/testify v1.12.1
 	github.com/terraform-ibm-modules/ibmcloud-terratest-wrapper v1.80.10
@@ -13,7 +14,6 @@ require (
 	github.com/IBM-Cloud/bluemix-go v0.0.0-20250818082648-8ebc393b4b26 // indirect
 	github.com/IBM-Cloud/power-go-client v1.17.0 // indirect
 	github.com/IBM/cloud-databases-go-sdk v0.8.3 // indirect
-	github.com/IBM/go-sdk-core/v5 v5.25.3 // indirect
 	github.com/IBM/networking-go-sdk v0.56.2 // indirect
 	github.com/IBM/platform-services-go-sdk v0.103.6 // indirect
 	github.com/IBM/project-go-sdk v0.4.0 // indirect
