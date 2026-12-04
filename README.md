@@ -74,17 +74,6 @@ unless real values don't help users know what to change.
 -->
 
 ```hcl
-data "ibm_iam_auth_token" "auth_token" {}
-
-provider "restapi" {
-  # see https://cloud.ibm.com/apidocs/resource-controller/resource-controller#endpoint-url for full list of available resource controller endpoints
-  uri = "https:"
-  headers = {
-    Authorization  = data.ibm_iam_auth_token.auth_token.iam_access_token
-  }
-  write_returns_object = true
-}
-
 module "scc_wp" {
   source                        = "terraform-ibm-modules/scc-workload-protection/ibm"
   version                       = "X.X.X" # Replace "X.X.X" with a release version to lock into a specific release
@@ -98,6 +87,7 @@ module "scc_wp" {
 }
 ```
 
+### Upgrading from versions that used the restapi provider
 #### Real-Time CSPM (RT CSPM)
 
 Set `rt_cspm_enabled = true` to stream configuration changes to Workload Protection in real time. Events flow from Activity Tracker Event Routing to the App Configuration config aggregator, then through Event Notifications and a COS bucket to a Code Engine app that forwards them to Workload Protection.
@@ -132,16 +122,19 @@ See the [RT CSPM](./examples/rt_cspm) and [CDR and RT CSPM](./examples/cdr_and_r
 
 ### Known limitations
 
-#### CSPM configuration drift detection
+CSPM is now enabled with the `ibm_resource_instance_parameters` resource from the IBM provider (`>= 2.9.0`) instead of the `Mastercard/restapi` provider. The module no longer declares the `restapi` provider.
 
-When CSPM is enabled (`cspm_enabled = true`), the module uses the `restapi` provider to configure the CSPM parameters. Due to a [workaround](https://github.com/Mastercard/terraform-provider-restapi/issues/319) for the restapi provider, Terraform will **not detect drift** if the following parameters are changed outside of Terraform (e.g., via the console, CLI, or API):
+The old `restapi_object.cspm` (and `restapi_object.cdr` when CDR is enabled) is still in your state after you bump the module version. A `removed` block drops it from state on the first apply without calling its destroy, and the new resource sends the same CSPM parameters again. The update is idempotent, so the instance is not changed.
 
-- `enable_cspm`
-- `target_accounts` (including `account_id`, `account_type`, `config_crn`, `trusted_profile_id`)
+Terraform still needs a configured `restapi` provider to forget a resource that is in state. So keep your existing `restapi` provider configuration for one apply, then remove it:
 
-This means the CSPM configuration should be fully managed by Terraform. Any out-of-band changes will not be detected or reverted.
+1. Bump the module version and keep the `restapi` entry in `required_providers` and the `provider "restapi"` block in your root module as they are.
+2. Run `terraform init -upgrade`, then `terraform apply`. The plan shows `restapi_object.cspm will no longer be managed by Terraform, but will not be destroyed` and `ibm_resource_instance_parameters.cspm` being created. Nothing else changes.
+3. Remove the `restapi` entry from `required_providers`, the `provider "restapi"` block and the `ibm_iam_auth_token` data source it used. Run `terraform init -upgrade` again. The next plan shows no changes.
 
-This limitation will be resolved when the module is updated to use restapi provider v3.0.0 with `ignore_server_additions`.
+If you remove the `restapi` provider configuration before the first apply, the plan fails with `Provider "registry.terraform.io/mastercard/restapi" requires explicit configuration`. Add the configuration back, or drop the old object from state by hand with `terraform state rm 'module.<name>.restapi_object.cspm'` (and `'module.<name>.module.cdr[0].restapi_object.cdr'` when CDR is enabled).
+
+Drift on `enable_cspm` and `target_accounts` is now detected. Only the parameter keys this module sets are compared, so fields the service adds at the top level never show as changes.
 
 #### RT CSPM
 
@@ -185,7 +178,6 @@ statement instead the previous block.
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
 | <a name="requirement_ibm"></a> [ibm](#requirement\_ibm) | >= 2.9.0, <3.0.0 |
-| <a name="requirement_restapi"></a> [restapi](#requirement\_restapi) | >=2.0.1, <3.0.0 |
 
 ### Modules
 
@@ -202,9 +194,9 @@ statement instead the previous block.
 | Name | Type |
 | ---- | ---- |
 | [ibm_resource_instance.scc_wp](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/resource_instance) | resource |
+| [ibm_resource_instance_parameters.cspm](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/resource_instance_parameters) | resource |
 | [ibm_resource_key.scc_wp_resource_key](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/resource_key) | resource |
 | [ibm_resource_tag.scc_wp_access_tag](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/resource_tag) | resource |
-| [restapi_object.cspm](https://registry.terraform.io/providers/Mastercard/restapi/latest/docs/resources/object) | resource |
 | [ibm_iam_access_tag.access_tags](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/data-sources/iam_access_tag) | data source |
 | [ibm_iam_auth_token.token](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/data-sources/iam_auth_token) | data source |
 

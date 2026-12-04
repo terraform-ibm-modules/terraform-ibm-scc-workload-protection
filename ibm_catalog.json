@@ -463,9 +463,6 @@
               }
             },
             {
-              "key": "ibmcloud_resource_controller_api_endpoint"
-            },
-            {
               "key": "scc_workload_protection_trusted_profile_name"
             },
             {

@@ -441,39 +441,33 @@ resource "terraform_data" "rt_cspm_cos_subscription" {
 ################################################################
 
 # CDR can only be enabled after the infrastructure exists
-# Similar to CSPM, we use REST API to configure CDR
-resource "restapi_object" "cdr" {
-  count = local.create_cos ? 1 : 0
-  path  = "/v2/resource_instances/${var.workload_protection_guid}"
-
-  data = jsonencode({
-    parameters = {
-      enable_cdr = true
-      target_cdr_accounts = [
-        {
-          cdr_bucket_region      = var.region
-          cdr_bucket_name        = local.cos_bucket_name
-          cdr_trusted_profile_id = local.effective_trusted_profile_id
-          cdr_service_id         = local.effective_service_id
-          cdr_ingestion_url      = local.rt_cspm_ingestion_endpoint
-          account_id             = var.target_account_id
-        }
-      ]
-    }
+# Similar to CSPM, CDR is set through the resource instance parameters
+resource "ibm_resource_instance_parameters" "cdr" {
+  count                = local.create_cos ? 1 : 0
+  resource_instance_id = var.workload_protection_guid
+  parameters = jsonencode({
+    enable_cdr = true
+    target_cdr_accounts = [
+      {
+        cdr_bucket_region      = var.region
+        cdr_bucket_name        = local.cos_bucket_name
+        cdr_trusted_profile_id = local.effective_trusted_profile_id
+        cdr_service_id         = local.effective_service_id
+        cdr_ingestion_url      = local.rt_cspm_ingestion_endpoint
+        account_id             = var.target_account_id
+      }
+    ]
   })
-  create_method  = "PATCH"
-  update_method  = "PATCH"
-  destroy_method = "PATCH"
-  read_method    = "GET"
-  read_path      = "/v2/resource_instances/${var.workload_protection_guid}"
-
-  # Workaround for https://github.com/Mastercard/terraform-provider-restapi/issues/319
-  # The API returns many server-generated fields that cause drift detection.
-  # ignore_all_server_changes prevents the provider from detecting drift on
-  # fields returned by the API that weren't in our original request.
-  ignore_all_server_changes = true
 
   depends_on = [terraform_data.rt_cspm_cos_subscription]
+}
+
+# Drop the old restapi object from state without calling its destroy.
+removed {
+  from = restapi_object.cdr
+  lifecycle {
+    destroy = false
+  }
 }
 
 ################################################################
@@ -506,6 +500,6 @@ resource "ibm_config_aggregator_settings" "config_aggregator_settings_instance" 
   depends_on = [
     time_sleep.wait_for_atracker_target_propagation,
     ibm_iam_authorization_policy.atracker_to_appconfig,
-    restapi_object.cdr
+    ibm_resource_instance_parameters.cdr
   ]
 }
