@@ -4,7 +4,7 @@ terraform {
     # Use latest version of provider in non-basic examples to verify latest version works with module
     ibm = {
       source  = "ibm-cloud/ibm"
-      version = ">= 2.9.0, < 3.0.0"
+      version = ">= 2.11.0, < 3.0.0"
     }
     sysdig = {
       source  = "sysdiglabs/sysdig"

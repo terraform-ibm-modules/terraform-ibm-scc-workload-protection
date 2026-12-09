@@ -122,7 +122,7 @@ See the [RT CSPM](./examples/rt_cspm) and [CDR and RT CSPM](./examples/cdr_and_r
 
 ### Known limitations
 
-CSPM is now enabled with the `ibm_resource_instance_parameters` resource from the IBM provider (`>= 2.9.0`) instead of the `Mastercard/restapi` provider. The module no longer declares the `restapi` provider.
+CSPM is now enabled with the `ibm_resource_instance_parameters` resource from the IBM provider (`>= 2.11.0`) instead of the `Mastercard/restapi` provider. The module no longer declares the `restapi` provider.
 
 The old `restapi_object.cspm` (and `restapi_object.cdr` when CDR is enabled) is still in your state after you bump the module version. A `removed` block drops it from state on the first apply without calling its destroy, and the new resource sends the same CSPM parameters again. The update is idempotent, so the instance is not changed.
 
@@ -177,7 +177,7 @@ statement instead the previous block.
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
-| <a name="requirement_ibm"></a> [ibm](#requirement\_ibm) | >= 2.9.0, <3.0.0 |
+| <a name="requirement_ibm"></a> [ibm](#requirement\_ibm) | >= 2.11.0, <3.0.0 |
 
 ### Modules
 
