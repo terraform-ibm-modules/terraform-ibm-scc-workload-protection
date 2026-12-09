@@ -175,14 +175,6 @@ resource "ibm_resource_instance_parameters" "cspm" {
   })
 }
 
-# Drop the old restapi object from state without calling its destroy.
-removed {
-  from = restapi_object.cspm
-  lifecycle {
-    destroy = false
-  }
-}
-
 ################################################################
 # CDR (Cloud Detection and Response)
 ################################################################

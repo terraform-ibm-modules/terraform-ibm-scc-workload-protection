@@ -8,7 +8,3 @@ provider "ibm" {
   visibility            = var.provider_visibility
   private_endpoint_type = (var.provider_visibility == "private" && var.region == "ca-mon") ? "vpe" : null
 }
-
-# The restapi provider is no longer used to enable CSPM, but Terraform still needs it
-# configured to drop the old restapi_object.cspm from the state of existing deployments.
-# It can be removed in a later release, once existing deployments have upgraded.

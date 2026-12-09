@@ -326,11 +326,3 @@ resource "ibm_resource_instance_parameters" "cdr" {
 
   depends_on = [terraform_data.cdr_cos_subscription]
 }
-
-# Drop the old restapi object from state without calling its destroy.
-removed {
-  from = restapi_object.cdr
-  lifecycle {
-    destroy = false
-  }
-}
