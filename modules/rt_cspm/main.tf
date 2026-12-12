@@ -79,7 +79,7 @@ locals {
 module "cos" {
   count                               = local.create_cos ? 1 : 0
   source                              = "terraform-ibm-modules/cos/ibm"
-  version                             = "11.2.9"
+  version                             = "11.2.11"
   create_cos_instance                 = var.existing_cos_instance_id != null ? false : true
   existing_cos_instance_id            = var.existing_cos_instance_id
   resource_group_id                   = var.resource_group_id
