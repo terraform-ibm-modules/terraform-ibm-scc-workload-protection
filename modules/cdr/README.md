@@ -94,19 +94,18 @@ You need the following permissions to run this module:
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
-| <a name="requirement_ibm"></a> [ibm](#requirement\_ibm) | >= 1.89.0, <3.0.0 |
-| <a name="requirement_restapi"></a> [restapi](#requirement\_restapi) | >=2.0.1, <3.0.0 |
+| <a name="requirement_ibm"></a> [ibm](#requirement\_ibm) | >= 2.11.0, <3.0.0 |
 
 ### Modules
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_activity_tracker"></a> [activity\_tracker](#module\_activity\_tracker) | terraform-ibm-modules/activity-tracker/ibm | 2.1.14 |
+| <a name="module_activity_tracker"></a> [activity\_tracker](#module\_activity\_tracker) | terraform-ibm-modules/activity-tracker/ibm | 2.1.22 |
 | <a name="module_cdr_service_id"></a> [cdr\_service\_id](#module\_cdr\_service\_id) | terraform-ibm-modules/iam-service-id/ibm | 1.3.1 |
 | <a name="module_cdr_trusted_profile"></a> [cdr\_trusted\_profile](#module\_cdr\_trusted\_profile) | terraform-ibm-modules/trusted-profile/ibm | 4.2.0 |
 | <a name="module_code_engine_app"></a> [code\_engine\_app](#module\_code\_engine\_app) | terraform-ibm-modules/code-engine/ibm//modules/app | 4.9.20 |
 | <a name="module_code_engine_project"></a> [code\_engine\_project](#module\_code\_engine\_project) | terraform-ibm-modules/code-engine/ibm | 4.9.20 |
-| <a name="module_cos"></a> [cos](#module\_cos) | terraform-ibm-modules/cos/ibm | 11.2.8 |
+| <a name="module_cos"></a> [cos](#module\_cos) | terraform-ibm-modules/cos/ibm | 11.2.15 |
 
 ### Resources
 
@@ -114,7 +113,7 @@ You need the following permissions to run this module:
 | ---- | ---- |
 | [ibm_iam_authorization_policy.ce_to_cos](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/iam_authorization_policy) | resource |
 | [ibm_iam_trusted_profile_identity.service_id](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/iam_trusted_profile_identity) | resource |
-| [restapi_object.cdr](https://registry.terraform.io/providers/Mastercard/restapi/latest/docs/resources/object) | resource |
+| [ibm_resource_instance_parameters.cdr](https://registry.terraform.io/providers/ibm-cloud/ibm/latest/docs/resources/resource_instance_parameters) | resource |
 | [terraform_data.cdr_cos_subscription](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [terraform_data.install_required_binaries](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 
