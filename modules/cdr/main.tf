@@ -100,7 +100,7 @@ module "cdr_service_id" {
 
 module "cdr_trusted_profile" {
   source  = "terraform-ibm-modules/trusted-profile/ibm"
-  version = "4.2.0"
+  version = "4.2.1"
 
   trusted_profile_name        = var.trusted_profile_name
   trusted_profile_description = "Trusted profile for Workload Protection interaction with Cloud Object Storage bucket"
