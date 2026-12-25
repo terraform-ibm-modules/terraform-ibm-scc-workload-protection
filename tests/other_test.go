@@ -4,7 +4,11 @@ package test
 import (
 	"testing"
 
+	"github.com/IBM/go-sdk-core/v5/core"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	"github.com/terraform-ibm-modules/ibmcloud-terratest-wrapper/cloudinfo"
+	"github.com/terraform-ibm-modules/ibmcloud-terratest-wrapper/testaddons"
 	"github.com/terraform-ibm-modules/ibmcloud-terratest-wrapper/testhelper"
 )
 
@@ -42,4 +46,53 @@ func TestRunAdvancedExample(t *testing.T) {
 	output, err := options.RunTest()
 	assert.Nil(t, err, "This should not have errored")
 	assert.NotNil(t, output, "Expected some output")
+}
+
+func TestAddonDefaultConfiguration(t *testing.T) {
+	t.Parallel()
+	options := testaddons.TestAddonsOptionsDefault(&testaddons.TestAddonOptions{
+		Testing:       t,
+		Prefix:        "scc-def",
+		ResourceGroup: resourceGroup,
+		// Override the app_config_crn reference mapping so the existing App Config instance is used
+		OverrideInputMappings: core.BoolPtr(true),
+		QuietMode:             true, // Suppress logs except on failure
+	})
+
+	options.AddonConfig = cloudinfo.NewAddonConfigTerraform(
+		options.Prefix,
+		"deploy-arch-ibm-scc-workload-protection",
+		"fully-configurable",
+		map[string]interface{}{
+			"region":         "us-south",
+			"app_config_crn": permanentResources["app_config_crn"],
+		},
+	)
+
+	options.AddonConfig.Dependencies = []cloudinfo.AddonConfig{
+		// Disable App Config (an existing instance is used via app_config_crn), AT, ICL and Mon
+		{
+			OfferingName:   "deploy-arch-ibm-apprapp",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
+		},
+		{
+			OfferingName:   "deploy-arch-ibm-activity-tracker",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
+		},
+		{
+			OfferingName:   "deploy-arch-ibm-cloud-logs",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
+		},
+		{
+			OfferingName:   "deploy-arch-ibm-cloud-monitoring",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
+		},
+	}
+
+	err := options.RunAddonTest()
+	require.NoError(t, err)
 }
