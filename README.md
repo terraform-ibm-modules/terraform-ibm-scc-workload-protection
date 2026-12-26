@@ -168,7 +168,7 @@ statement instead the previous block.
 | <a name="module_cbr_rule"></a> [cbr\_rule](#module\_cbr\_rule) | terraform-ibm-modules/cbr/ibm//modules/cbr-rule-module | 1.37.8 |
 | <a name="module_cdr"></a> [cdr](#module\_cdr) | ./modules/cdr | n/a |
 | <a name="module_rt_cspm"></a> [rt\_cspm](#module\_rt\_cspm) | ./modules/rt_cspm | n/a |
-| <a name="module_trusted_profile_scc_wp"></a> [trusted\_profile\_scc\_wp](#module\_trusted\_profile\_scc\_wp) | terraform-ibm-modules/trusted-profile/ibm | 4.2.0 |
+| <a name="module_trusted_profile_scc_wp"></a> [trusted\_profile\_scc\_wp](#module\_trusted\_profile\_scc\_wp) | terraform-ibm-modules/trusted-profile/ibm | 4.2.1 |
 
 ### Resources
 

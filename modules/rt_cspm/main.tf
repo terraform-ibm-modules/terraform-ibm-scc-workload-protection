@@ -219,7 +219,7 @@ locals {
 module "rt_cspm_trusted_profile" {
   count   = local.create_trusted_profile ? 1 : 0
   source  = "terraform-ibm-modules/trusted-profile/ibm"
-  version = "4.2.0"
+  version = "4.2.1"
 
   trusted_profile_name        = var.trusted_profile_name
   trusted_profile_description = "Trusted profile for Workload Protection interaction with Cloud Object Storage bucket"
